@@ -120,28 +120,5 @@ src/
 ├── integrations/supabase/  Clientes do Supabase (navegador e servidor) e autenticação
 ├── hooks/               Hooks (rolagem automática, detecção de celular)
 └── test/                Testes
-supabase/
-├── setup.sql            Cria todo o banco (tabelas, segurança, funções, bucket)
-└── make-admin.sql       Promove uma conta a administrador
 ```
 
-## Contribuindo
-
-Contribuições são bem-vindas. Para propor uma mudança:
-
-1. Faça um fork e crie uma branch a partir da `main` (por exemplo, `feat/minha-ideia`).
-2. Configure o ambiente local como descrito acima, com o **seu** projeto Supabase de testes.
-3. Faça a alteração, mantendo o estilo do código existente.
-4. Antes de abrir o Pull Request, rode `bun run test`, `bun run lint` e `bun run build`. Se mudou alguma regra de negócio, inclua ou ajuste um teste em `src/test/`.
-5. Abra o Pull Request descrevendo o que mudou e por quê.
-
-Convenções importantes:
-
-- **Rotas:** o roteamento é por arquivos em `src/routes/`. O arquivo `src/routeTree.gen.ts` é gerado automaticamente, não edite à mão.
-- **Banco de dados:** qualquer mudança na estrutura ou nas políticas de segurança deve ser feita em `supabase/setup.sql`, e o Pull Request precisa explicar como aplicar a mudança em um banco já existente.
-- **Segredos:** nunca envie o arquivo `.env` ao repositório (ele já está no `.gitignore`). Nunca use a chave secreta no código que roda no navegador.
-- **Privacidade:** não crie rota, consulta ou tela pública que exponha nomes de quem reservou ou códigos de cancelamento.
-
-## Publicação
-
-O passo a passo para publicar na Vercel com um projeto Supabase está em [`DEPLOY.md`](DEPLOY.md).
