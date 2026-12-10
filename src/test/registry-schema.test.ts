@@ -1,10 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import {
-  cancelTokenSchema,
-  guestNameSchema,
-  parsePublicRegistry,
-} from "@/lib/registry/schema";
+import { cancelTokenSchema, guestNameSchema, parsePublicRegistry } from "@/lib/registry/schema";
 
 const gift = {
   id: "7f0b59e4-8748-47f0-a49f-1b46f0a0f711",
@@ -23,21 +19,25 @@ describe("registry privacy and reservation rules", () => {
   it("never exposes guest names or cancellation token hashes in public gift data", () => {
     const result = parsePublicRegistry({
       categories: [],
-      gifts: [{
-        ...gift,
-        guest_name: "Nome privado",
-        cancel_token_hash: "a".repeat(64),
-        cancel_token: "b".repeat(64),
-      }],
+      gifts: [
+        {
+          ...gift,
+          guest_name: "Nome privado",
+          cancel_token_hash: "a".repeat(64),
+          cancel_token: "b".repeat(64),
+        },
+      ],
     });
 
-    expect(result.gifts).toEqual([{
-      id: gift.id,
-      name: gift.name,
-      category: gift.category,
-      sortOrder: 1,
-      status: "reserved",
-    }]);
+    expect(result.gifts).toEqual([
+      {
+        id: gift.id,
+        name: gift.name,
+        category: gift.category,
+        sortOrder: 1,
+        status: "reserved",
+      },
+    ]);
     expect(JSON.stringify(result)).not.toContain("Nome privado");
     expect(JSON.stringify(result)).not.toContain("cancel_token");
   });

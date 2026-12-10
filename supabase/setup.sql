@@ -1,10 +1,3 @@
--- ==============================================================
--- Configuração do banco no SEU projeto Supabase.
--- Cole tudo no SQL Editor e clique em Run. Rode UMA vez, em projeto vazio.
--- Parte 1: tabelas, políticas e funções (cópia de drizzle/migrations/0000_gift_registry.sql)
--- Parte 2: bucket privado de imagens (a migração original não cria o bucket)
--- ==============================================================
-
 CREATE TYPE public.app_role AS ENUM ('admin');
 CREATE TABLE public.user_roles (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -135,7 +128,7 @@ CREATE POLICY gift_images_admin_insert ON storage.objects FOR INSERT TO authenti
 CREATE POLICY gift_images_admin_update ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'gift-images' AND public.has_role(auth.uid(), 'admin')) WITH CHECK (bucket_id = 'gift-images' AND public.has_role(auth.uid(), 'admin') AND name ~ '^[a-f0-9-]+/[a-f0-9-]+\.(jpg|png|webp)$');
 CREATE POLICY gift_images_admin_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'gift-images' AND public.has_role(auth.uid(), 'admin'));
 
--- Parte 2: bucket privado 'gift-images' (5 MB, só JPG/PNG/WebP)
+-- Parte 2: bucket privado de imagens (gift-images)
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES ('gift-images', 'gift-images', false, 5242880, ARRAY['image/jpeg','image/png','image/webp'])
 ON CONFLICT (id) DO NOTHING;

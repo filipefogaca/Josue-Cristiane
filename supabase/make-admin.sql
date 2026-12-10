@@ -1,5 +1,4 @@
--- Torna um usuário administrador. Troque o e-mail abaixo pelo e-mail da conta
--- que você criou em Authentication > Users, e rode no SQL Editor.
+-- Torna um usuário administrador. 
 INSERT INTO public.user_roles (user_id, role)
 SELECT id, 'admin' FROM auth.users WHERE email = 'TROQUE-PELO-EMAIL@exemplo.com'
 ON CONFLICT DO NOTHING;

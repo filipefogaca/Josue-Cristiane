@@ -18,4 +18,6 @@ export interface AdminGift extends PublicGift {
   reservedAt?: string;
 }
 export const formatPrice = (cents?: number) =>
-  cents == null ? null : (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  cents == null
+    ? null
+    : (cents / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
